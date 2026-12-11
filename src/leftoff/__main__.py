@@ -9,6 +9,7 @@ from leftoff.core.dtypes import StatsType # stats type dict
 from leftoff.core.parser import LeftOffParser  # main todo engine 
 from leftoff.core.stats import Stats # statics of task 
 from leftoff.core.cli import CLI # cli manger
+from leftoff import __version__
 # leftoff needle ai 
 from leftoff.needle_agent.utils import (
         create_leftoff_base_json,
@@ -89,6 +90,7 @@ def main() -> None :
     parser.add_argument("--mod",type=str,help="Change the task status")
     parser.add_argument("--rm",type=int,help="Remove task")
     parser.add_argument("--ver",type=float,help="Update the project verison info")
+    parser.add_argument("--version",action="store_true",help="Print the tool version")
     args = parser.parse_args()
 
     if len(sys.argv) == 1 :
@@ -112,7 +114,7 @@ def main() -> None :
     if args.chat:
         chat_agent = AgentCLI()
         chat_agent.chat()
-        return sys.exit(0)
+        sys.exit(0)
     
     # if  leftover.json isnt in root everything falls apart
     if not (root_dir / "leftoff.json").exists():
@@ -140,7 +142,9 @@ def main() -> None :
     if args.ver is not None  :
         cli_parser.update_version(args.ver)
         print(f"Project version update  to {args.ver}")
-
+    # print leftoff is version 
+    if args.version:
+        print(f"Leftoff Version : {__version__}")
     # cli 
     
     if args.mode == 'feat':
